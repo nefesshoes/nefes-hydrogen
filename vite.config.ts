@@ -35,6 +35,7 @@ export default defineConfig({
         "@radix-ui/react-primitive",
         "jsonp",
         "classnames",
+        "react-share",
         "typographic-trademark",
         "typographic-single-spaces",
         "typographic-registered-trademark",

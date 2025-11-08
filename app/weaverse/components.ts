@@ -22,6 +22,7 @@ import * as HeroImage from "~/sections/hero-image";
 import * as HeroVideo from "~/sections/hero-video";
 import * as Hotspots from "~/sections/hotspots";
 import * as HotspotsItem from "~/sections/hotspots/item";
+import * as HotspotsItemCustom from "~/sections/hotspots/itemCustom";
 import * as ImageGallery from "~/sections/image-gallery";
 import * as ImageGalleryItem from "~/sections/image-gallery/image";
 import * as ImageGalleryItems from "~/sections/image-gallery/items";
@@ -33,6 +34,7 @@ import * as JudgemeReviewList from "~/sections/judgeme-reviews/review-list";
 import * as JudgemeReviewSummary from "~/sections/judgeme-reviews/review-summary";
 import * as MainProduct from "~/sections/main-product";
 import * as JudgemeStarsRating from "~/sections/main-product/judgeme-stars-rating";
+import * as SeoProductVariants from "~/sections/main-product/seo-product-variants";
 import * as ProductATCButtons from "~/sections/main-product/product-atc-buttons";
 import * as ProductBadges from "~/sections/main-product/product-badges";
 import * as ProductBreadcrumb from "~/sections/main-product/product-breadcrumb";
@@ -64,6 +66,7 @@ import * as TestimonialItem from "~/sections/testimonials/item";
 import * as TestimonialItems from "~/sections/testimonials/items";
 import * as VideoEmbed from "~/sections/video-embed";
 import * as VideoEmbedItem from "~/sections/video-embed/video";
+import * as CustomCode from "~/sections/custom-code";
 
 export const components: HydrogenComponent[] = [
   SubHeading,
@@ -94,6 +97,7 @@ export const components: HydrogenComponent[] = [
   PromotionGridButtons,
   Hotspots,
   HotspotsItem,
+  HotspotsItemCustom,
   Countdown,
   CountDownTimer,
   NewsLetter,
@@ -128,6 +132,7 @@ export const components: HydrogenComponent[] = [
   CollectionListItems,
   SingleProduct,
   JudgemeStarsRating,
+  SeoProductVariants,
   JudgemeReview,
   JudgemeReviewSummary,
   JudgemeReviewList,
@@ -136,4 +141,6 @@ export const components: HydrogenComponent[] = [
   SlideShow,
   SlideShowSlide,
   Spacer,
+  //my components
+  CustomCode
 ];

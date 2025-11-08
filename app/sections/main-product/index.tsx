@@ -106,6 +106,7 @@ export const schema = createSchema({
     "mp--quantity-selector",
     "mp--atc-buttons",
     "mp--collapsible-details",
+    "seo-product-variants",
   ],
   limit: 1,
   enabledOn: {

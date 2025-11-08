@@ -87,7 +87,7 @@ export default Hotspots;
 export const schema = createSchema({
   type: "hotspots",
   title: "Hotspots",
-  childTypes: ["hotspots--item"],
+  childTypes: ["hotspots--item", "hotspots--item-custom"],
   settings: [
     {
       group: "Layout",
