@@ -67,6 +67,7 @@ import * as TestimonialItems from "~/sections/testimonials/items";
 import * as VideoEmbed from "~/sections/video-embed";
 import * as VideoEmbedItem from "~/sections/video-embed/video";
 import * as CustomCode from "~/sections/custom-code";
+import * as TestMetafields from "~/sections/test-metafields";
 
 export const components: HydrogenComponent[] = [
   SubHeading,
@@ -142,5 +143,6 @@ export const components: HydrogenComponent[] = [
   SlideShowSlide,
   Spacer,
   //my components
-  CustomCode
+  CustomCode,
+  TestMetafields,
 ];

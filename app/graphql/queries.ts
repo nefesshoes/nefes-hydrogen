@@ -41,6 +41,15 @@ export const PRODUCT_QUERY = `#graphql
         namespace
         value
       }
+      seoVariantsMetafields: metafields(identifiers: [
+        { namespace: "seo_variants", key: "product_group_data" }
+        { namespace: "seo_variants", key: "style_settings" }
+        { namespace: "seo_variants", key: "custom_css" }
+      ]) {
+        key
+        namespace
+        value
+      }
       options {
         ...ProductOption
       }
