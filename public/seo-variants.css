@@ -1,0 +1,329 @@
+/* SEO Variants Base CSS */
+
+/* Container */
+#seo-variants {
+  display: block !important;
+  visibility: visible !important;
+  margin: 2rem 0;
+}
+
+#variant-picker-content {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+#variant-picker-content.loaded {
+  animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Option Labels */
+.seo-variants__label {
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+.option-picker-preview {
+  margin-bottom: 1.5rem;
+}
+
+/* Button Style Options */
+.seo-variants__list.is-style-button {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.seo-variants__list.is-style-button .seo-variants__button {
+  padding: 0.5rem 1rem;
+  border: 2px solid #ddd;
+  background: white;
+  cursor: pointer;
+  border-radius: 4px;
+  font-size: 14px;
+  transition: all 0.2s;
+}
+
+.seo-variants__list.is-style-button .seo-variants__button:hover {
+  border-color: #999;
+}
+
+.seo-variants__list.is-style-button .seo-variants__button.active {
+  background: #000;
+  color: white;
+  border-color: #000;
+}
+
+/* Color Swatch Style */
+.seo-variants__list.is-style-color-swatch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.seo-variants__list.is-style-color-swatch .seo-variants__item {
+  display: inline-block;
+}
+
+.seo-variants__list.is-style-color-swatch .seo-variants__button {
+  width: 40px;
+  height: 40px;
+  border: 2px solid #ddd;
+  border-radius: 50%;
+  padding: 0;
+  cursor: pointer;
+  overflow: hidden;
+  transition: all 0.2s;
+}
+
+.seo-variants__list.is-style-color-swatch .seo-variants__button:hover {
+  border-color: #999;
+}
+
+.seo-variants__list.is-style-color-swatch .seo-variants__button.active {
+  border-width: 3px;
+  border-color: #000;
+}
+
+.seo-variants__color {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Image Swatch Style */
+.seo-variants__list.is-style-image {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.seo-variants__list.is-style-image .seo-variants__item {
+  display: inline-block;
+}
+
+.seo-variants__list.is-style-image .seo-variants__button {
+  width: 60px;
+  height: 60px;
+  border: 2px solid #ddd;
+  padding: 0;
+  overflow: hidden;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: all 0.2s;
+}
+
+.seo-variants__list.is-style-image .seo-variants__button:hover {
+  border-color: #999;
+}
+
+.seo-variants__list.is-style-image .seo-variants__button.active {
+  border-width: 3px;
+  border-color: #000;
+}
+
+.seo-variants__list.is-style-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Dropdown Style */
+.seo-variants__list.is-style-dropdown {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.seo-variants__dropdown {
+  position: relative;
+  width: 100%;
+  max-width: 300px;
+}
+
+.seo-variants__selected-value {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+  border: 2px solid #ddd;
+  background: white;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: border-color 0.2s;
+}
+
+.seo-variants__selected-value:hover {
+  border-color: #999;
+}
+
+.selected-value-content {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.selected-value-content img {
+  width: 24px;
+  height: 24px;
+  object-fit: cover;
+  border-radius: 2px;
+}
+
+.seo-variants__options {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: white;
+  border: 2px solid #ddd;
+  border-top: none;
+  border-radius: 0 0 4px 4px;
+  max-height: 300px;
+  overflow-y: auto;
+  z-index: 10;
+  margin-top: -2px;
+}
+
+.seo-variants__option {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.seo-variants__option:hover {
+  background-color: #f5f5f5;
+}
+
+.seo-variants__option.active {
+  background-color: #000;
+  color: white;
+}
+
+.seo-variants__option img {
+  width: 24px;
+  height: 24px;
+  object-fit: cover;
+  border-radius: 2px;
+}
+
+/* Disabled States */
+.disabled-grey_out .seo-variants__button.inactive,
+.disabled-grey_out .seo-variants__option.inactive {
+  opacity: 0.3;
+  cursor: not-allowed !important;
+}
+
+.disabled-hide .seo-variants__item.inactive {
+  display: none !important;
+}
+
+.disabled-cross_out .seo-variants__button.inactive::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: red;
+  transform: translateY(-50%) rotate(-45deg);
+}
+
+/* Carousel */
+.carousel-container {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.carousel-nav {
+  background: white;
+  border: 2px solid #ddd;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 18px;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+
+.carousel-nav:hover:not(.disabled) {
+  border-color: #999;
+  background: #f5f5f5;
+}
+
+.carousel-nav.disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* Tooltip */
+[data-tooltip] {
+  position: relative;
+}
+
+[data-tooltip]:hover::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.5rem;
+  background: #333;
+  color: white;
+  font-size: 12px;
+  white-space: nowrap;
+  border-radius: 4px;
+  margin-bottom: 0.5rem;
+  z-index: 100;
+}
+
+/* Swatch Border */
+.swatch-border {
+  display: inline-block;
+}
+
+.swatch-border.active {
+  box-shadow: 0 0 0 2px #000;
+  border-radius: inherit;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .seo-variants__list.is-style-button .seo-variants__button {
+    padding: 0.4rem 0.8rem;
+    font-size: 13px;
+  }
+  
+  .seo-variants__list.is-style-color-swatch .seo-variants__button {
+    width: 36px;
+    height: 36px;
+  }
+  
+  .seo-variants__list.is-style-image .seo-variants__button {
+    width: 50px;
+    height: 50px;
+  }
+}

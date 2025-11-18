@@ -29,7 +29,7 @@ export interface ProductGroup {
   options: Option[];
   variants: Variant[];
 }
-
+ 
 export interface StyleSettings {
   redirectDisabledValues?: boolean;
   showSelectedOptionName?: boolean;

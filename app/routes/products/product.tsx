@@ -58,6 +58,14 @@ export async function loader({ params, request, context }: LoaderFunctionArgs) {
   // Use Hydrogen/Remix streaming for recommended products
   const recommended = getRecommendedProducts(storefront, product.id);
 
+  // Extract SEO Variants data from product metafields
+  const seoVariantsMetafields = product.seoVariantsMetafields || [];
+  const seoVariants = {
+    productGroupsV3: seoVariantsMetafields.find((mf: any) => mf && mf.key === "product_groups_v3")?.value || '[]',
+    customCss: seoVariantsMetafields.find((mf: any) => mf && mf.key === "custom_css")?.value || '',
+    styles: seoVariantsMetafields.find((mf: any) => mf && mf.key === "styles")?.value || '{}',
+  };
+
   return {
     shop,
     product,
@@ -66,6 +74,7 @@ export async function loader({ params, request, context }: LoaderFunctionArgs) {
     seo: seoPayload.product({ product, url: request.url }),
     recommended,
     selectedOptions,
+    seoVariants,
   };
 }
 
@@ -76,7 +85,7 @@ export const meta = ({ matches }: MetaArgs<typeof loader>) => {
 };
 
 export default function Product() {
-  const { product } = useLoaderData<typeof loader>();
+  const { product, seoVariants, storeDomain } = useLoaderData<typeof loader>();
   const combinedListing = isCombinedListing(product);
 
   // Optimistically selects a variant with given available variant information
@@ -129,9 +138,38 @@ export default function Product() {
     }
   }, [selectedVariant?.selectedOptions, combinedListing]);
 
+  // Extract numeric product ID from Shopify GID
+  const productId = product.id.split('/').pop();
+
   return (
     <>
       <WeaverseContent />
+      
+      {/* SEO Variants Container - Must be in DOM before script loads */}
+      <div id="seo-variants" data-block-loaded="true">
+        <div id="variant-picker-content" style={{ display: 'none' }}></div>
+      </div>
+
+      {/* Expose SEO Variants data to JavaScript */}
+      <script
+        dangerouslySetInnerHTML={{
+          __html: `
+            window.productId = "${productId}";
+            window.metafieldDataV3 = ${seoVariants.productGroupsV3};
+            window.metacss = ${JSON.stringify(seoVariants.customCss)};
+            window.metastyles = ${seoVariants.styles};
+            window.Shopify = window.Shopify || {};
+            window.Shopify.shop = "${storeDomain.replace('https://', '')}";
+          `,
+        }}
+      />
+
+      {/* Load SEO Variants JavaScript - Place this in public folder */}
+      <script src="/seo-variants-unified.js" defer />
+
+      {/* Load base CSS - Place this in public folder */}
+      <link rel="stylesheet" href="/seo-variants.css" />
+
       {selectedVariant && (
         <Analytics.ProductView
           data={{

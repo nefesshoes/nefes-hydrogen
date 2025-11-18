@@ -29,6 +29,8 @@ import * as ImageGalleryItems from "~/sections/image-gallery/items";
 import * as ImageWithText from "~/sections/image-with-text";
 import * as ImageWithTextContent from "~/sections/image-with-text/content";
 import * as ImageWithTextImage from "~/sections/image-with-text/image";
+import * as ImageWithProducts from "~/sections/image-with-products";
+import * as ImageWithProductsContent from "~/sections/image-with-products/content";
 import * as JudgemeReview from "~/sections/judgeme-reviews";
 import * as JudgemeReviewList from "~/sections/judgeme-reviews/review-list";
 import * as JudgemeReviewSummary from "~/sections/judgeme-reviews/review-summary";
@@ -46,6 +48,7 @@ import * as ProductSummary from "~/sections/main-product/product-summary";
 import * as ProductTitle from "~/sections/main-product/product-title";
 import * as ProductVariantSelector from "~/sections/main-product/product-variant-selector";
 import * as ProductVendor from "~/sections/main-product/product-vendor";
+import * as ShoeSizeConverter from "~/sections/main-product/shoe-size-converter";
 import * as MapSection from "~/sections/map";
 import * as NewsLetter from "~/sections/newsletter";
 import * as NewsLetterForm from "~/sections/newsletter/newsletter-form";
@@ -88,6 +91,8 @@ export const components: HydrogenComponent[] = [
   ImageWithText,
   ImageWithTextContent,
   ImageWithTextImage,
+  ImageWithProducts,
+  ImageWithProductsContent,
   ColumnsWithImages,
   ColumnsWithImagesItems,
   ColumnWithImageItem,
@@ -123,6 +128,7 @@ export const components: HydrogenComponent[] = [
   ProductSummary,
   ProductBundledVariants,
   ProductVariantSelector,
+  ShoeSizeConverter,
   ProductQuantitySelector,
   ProductATCButtons,
   ProductCollapsibleDetails,

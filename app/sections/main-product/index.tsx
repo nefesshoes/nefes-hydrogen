@@ -103,6 +103,7 @@ export const schema = createSchema({
     "mp--summary",
     "mp--bundled-variants",
     "mp--variant-selector",
+    "mp--shoe-size-converter",
     "mp--quantity-selector",
     "mp--atc-buttons",
     "mp--collapsible-details",
