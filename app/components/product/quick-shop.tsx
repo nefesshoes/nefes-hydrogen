@@ -23,7 +23,7 @@ import { Skeleton } from "~/components/skeleton";
 import JudgemeStarsRating from "~/sections/main-product/judgeme-stars-rating";
 import { ProductBadges } from "./badges";
 import { VariantPrices } from "./variant-prices";
-import { VariantSelector } from "./variant-selector";
+import { VariantSelectorWithShoeSize } from "./variant-selector-with-shoe-sizes";
 
 interface QuickViewData {
   product: NonNullable<ProductQuery["product"]>;
@@ -56,7 +56,7 @@ export function QuickShop({
           selectedVariant={selectedVariant}
           showThumbnails={false}
         />
-        <div className="flex flex-col justify-start gap-5 py-6 pr-5">
+        <div className="flex max-h-[90vh] flex-col justify-start gap-5 overflow-y-auto py-6 pr-5">
           <div className="space-y-4">
             <ProductBadges
               product={product}
@@ -74,11 +74,13 @@ export function QuickShop({
             {product.summary && (
               <p className="leading-relaxed">{product.summary}</p>
             )}
-            <VariantSelector
+            <VariantSelectorWithShoeSize
               product={product}
               selectedVariant={selectedVariant}
               setSelectedVariant={setSelectedVariant}
-            />
+              sizeOptionName="Size"
+              defaultRegion="US"
+            /> 
           </div>
           <Quantity value={quantity} onChange={setQuantity} />
           {/* TODO: fix quick-shop modal & cart drawer overlap each other */}
